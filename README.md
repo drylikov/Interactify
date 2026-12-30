@@ -1,16 +1,54 @@
-# interactify Connect App.
+# Interactify
 
-Interactify is a full-stack social networking application built with the MERN stack. It provides users with a platform to connect, share, and interact with friends in a seamless and intuitive manner.
+<a href="https://github.com/drylikov/Interactify/actions/workflows/ci.yml"><img src="https://github.com/drylikov/Interactify/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+<a href="api/server.js"><img src="https://img.shields.io/badge/Backend-Express%20%2B%20MongoDB-339933?logo=node.js&logoColor=white" alt="Backend"></a>
+<a href="Interactify/src/App.js"><img src="https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=black" alt="Frontend"></a>
 
-## Key Features
-- **Profile Management**: Users can create and manage their profiles, including personal information and profile pictures.
-- **Posts and Comments**: Share posts, comment on them, and engage in conversations with friends.
-- **Real-time Updates**: Enjoy real-time updates on posts and activities using WebSocket technology.
-- **Friend Requests**: Connect with others through friend requests and build a social network.
-- **Responsive Design**: A mobile-friendly design for a seamless user experience across devices.
+A full-stack social networking application built with the MERN stack (MongoDB, Express.js, React, Node.js).
 
-### Tech Stack
-- **Frontend**: React.js for a dynamic and interactive user interface.
-- **Backend**: Node.js and Express.js for server-side logic.
-- **Database**: MongoDB for a flexible and scalable database.
-- **Real-time Updates**: WebSocket for real-time communication.
+## Project Structure
+
+- `api/` — Express + Mongoose REST API (`server.js`, `models/`, `routes/`)
+- `Interactify/` — React frontend (`public/`, `src/components/`, `src/pages/`, `src/axiosConfig.js`)
+
+## API Endpoints
+
+| Method | Route | Description |
+| --- | --- | --- |
+| `POST` | `/api/auth/register` | Register a new user account |
+| `POST` | `/api/auth/login` | Log in with username and password |
+| `GET` | `/api/users/:id` | Fetch a user profile (without password) |
+| `PUT` | `/api/users/:id` | Update your own account |
+| `DELETE` | `/api/users/:id` | Delete your own account |
+| `PUT` | `/api/users/:id/follow` | Follow a user |
+| `PUT` | `/api/users/:id/unfollow` | Unfollow a user |
+| `POST` | `/api/posts` | Create a new post |
+| `GET` | `/api/posts/:id` | Get a post by ID |
+| `PUT` | `/api/posts/:id` | Update your own post |
+| `DELETE` | `/api/posts/:id` | Delete your own post |
+| `PUT` | `/api/posts/:id/like` | Like a post |
+| `GET` | `/api/posts/timeline/:userId` | Get timeline posts for a user and followings |
+
+## Environment Variables
+
+Backend (`api/.env`):
+
+```env
+MONGO_URL=mongodb://localhost:27017/interactify
+PORT=8800
+```
+
+Frontend (`Interactify/.env`, optional):
+
+```env
+REACT_APP_API_URL=http://localhost:8800/api
+```
+
+## Note on Dependencies
+
+This repository previously ignored `package*` in `.gitignore`, so `package.json` files are not currently tracked. To run the project locally, initialize or restore `package.json` inside `api/` (`express`, `mongoose`, `dotenv`, `helmet`, `morgan`, `cors`, `bcrypt`) and `Interactify/` (`react`, `react-dom`, `react-router-dom`, `axios`, `bootstrap`).
+
+## License
+
+[MIT](./LICENSE) © [Denis Rylikov](https://github.com/drylikov)
