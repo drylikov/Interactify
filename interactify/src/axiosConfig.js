@@ -1,10 +1,7 @@
-
 import axios from 'axios';
 
 const instance = axios.create({
-// .. where we make our configurations
-    baseURL: 'http://localhost:8800/api'
+  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:8800/api'
 });
-
 
 export default instance;
